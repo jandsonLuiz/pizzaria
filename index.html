@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Pizzaria Aplântico</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #8b0000,
+                    #e74c3c
+                );
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+        }
+
+
+        .container {
+
+            width: 100%;
+
+            max-width: 700px;
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0, 0, 0, 0.3);
+
+        }
+
+
+        h1 {
+
+            text-align: center;
+
+            color: #c0392b;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .subtitulo {
+
+            text-align: center;
+
+            color: #777;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .ia {
+
+            background: #fff3f0;
+
+            border-left:
+                5px solid #c0392b;
+
+            padding: 15px;
+
+            border-radius: 10px;
+
+            margin-bottom: 25px;
+
+            line-height: 1.5;
+
+        }
+
+
+        h2 {
+
+            color: #333;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .menu {
+
+            display: grid;
+
+            gap: 12px;
+
+        }
+
+
+        button {
+
+            width: 100%;
+
+            border: none;
+
+            padding: 15px;
+
+            border-radius: 10px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+        }
+
+
+        .principal {
+
+            background: #c0392b;
+
+            color: white;
+
+        }
+
+
+        .principal:hover {
+
+            background: #a93226;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        .secundario {
+
+            background: #ddd;
+
+            color: #333;
+
+        }
+
+
+        .secundario:hover {
+
+            background: #ccc;
+
+        }
+
+
+        .produto {
+
+            border: 2px solid #ddd;
+
+            padding: 18px;
+
+            border-radius: 12px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .produto:hover {
+
+            border-color: #c0392b;
+
+        }
+
+
+        .produto h3 {
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .preco {
+
+            color: #c0392b;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 2px solid #ddd;
+
+            border-radius: 8px;
+
+            font-size: 16px;
+
+            margin: 10px 0 15px;
+
+        }
+
+
+        .resultado {
+
+            background: #edfff2;
+
+            border: 2px solid #27ae60;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+        }
+
+
+        .total {
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            color: #c0392b;
+
+            margin-top: 15px;
+
+        }
+
+
+        .processando {
+
+            text-align: center;
+
+            padding: 20px;
+
+            font-weight: bold;
+
+            color: #c0392b;
+
+        }
+
+
+        .spinner {
+
+            display: inline-block;
+
+            width: 20px;
+
+            height: 20px;
+
+            border: 3px solid #ddd;
+
+            border-top: 3px solid #c0392b;
+
+            border-radius: 50%;
+
+            animation: girar 0.8s linear infinite;
+
+            vertical-align: middle;
+
+            margin-right: 8px;
+
+        }
+
+
+        @keyframes girar {
+
+            to {
+
+                transform: rotate(360deg);
+
+            }
+
+        }
+
+
+        .hidden {
+
+            display: none;
+
+        }
+
+
+        .final {
+
+            text-align: center;
+
+        }
+
+
+        .emoji {
+
+            font-size: 60px;
+
+            margin-bottom: 15px;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- CABEÇALHO -->
+
+    <h1>🍕 Pizzaria Aplântico</h1>
+
+
+    <p class="subtitulo">
+
+        A melhor pizzaria da região!
+
+    </p>
+
+
+    <div class="ia">
+
+        🤖 <strong>Unova:</strong>
+
+        <br>
+
+        Olá, bem-vindo(a) à Pizzaria Aplântico!
+
+        <br>
+
+        Eu me chamo Unova! Sou uma IA criada
+
+        e treinada para facilitar o atendimento
+
+        aos clientes. Legal, né?
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- MENU PRINCIPAL -->
+    <!-- ========================= -->
+
+    <div id="inicio">
+
+        <h2>
+
+            O que traz você à nossa pizzaria?
+
+        </h2>
+
+
+        <div class="menu">
+
+            <button
+                class="principal"
+                onclick="mostrarCardapio()"
+            >
+
+                🍕 CARDÁPIO DO DIA
+
+            </button>
+
+
+            <button
+                class="principal"
+                onclick="mostrarPromocoes()"
+            >
+
+                🔥 PROMOÇÕES DO DIA
+
+            </button>
+
+
+            <button
+                class="principal"
+                onclick="mostrarCombos()"
+            >
+
+                👨‍👩‍👧 COMBOS
+
+            </button>
+
+
+            <button
+                class="secundario"
+                onclick="sair()"
+            >
+
+                🚪 SAIR
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- CARDÁPIO -->
+    <!-- ========================= -->
+
+    <div id="cardapio" class="hidden">
+
+        <h2>
+
+            🍕 Cardápio de hoje
+
+        </h2>
+
+
+        <p style="margin-bottom: 20px;">
+
+            Bela escolha! No cardápio de hoje nós temos:
+
+        </p>
+
+
+        <div class="produto">
+
+            <h3>
+
+                1. Marguerita
+
+            </h3>
+
+
+            <p class="preco">
+
+                R$ 21,99
+
+            </p>
+
+
+            <button
+                class="principal"
+                onclick="selecionarProduto(
+                    'Marguerita',
+                    21.99
+                )"
+            >
+
+                Escolher
+
+            </button>
+
+        </div>
+
+
+        <div class="produto">
+
+            <h3>
+
+                2. Calabresa
+
+            </h3>
+
+
+            <p class="preco">
+
+                R$ 23,79
+
+            </p>
+
+
+            <button
+                class="principal"
+                onclick="selecionarProduto(
+                    'Calabresa',
+                    23.79
+                )"
+            >
+
+                Escolher
+
+            </button>
+
+        </div>
+
+
+        <div class="produto">
+
+            <h3>
+
+                3. Frango com Bacon
+
+            </h3>
+
+
+            <p class="preco">
+
+                R$ 26,49
+
+            </p>
+
+
+            <button
+                class="principal"
+                onclick="selecionarProduto(
+                    'Frango com Bacon',
+                    26.49
+                )"
+            >
+
+                Escolher
+
+            </button>
+
+        </div>
+
+
+        <button
+            class="secundario"
+            onclick="voltarInicio()"
+        >
+
+            ← Voltar
+
+        </button>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- PROMOÇÕES -->
+    <!-- ========================= -->
+
+    <div id="promocoes" class="hidden">
+
+        <h2>
+
+            🔥 Promoções do dia
+
+        </h2>
+
+
+        <p style="margin-bottom: 20px;">
+
+            Excelente escolha! As promoções de hoje são:
+
+        </p>
+
+
+        <div class="produto">
+
+            <h3>
+
+                1. 2x Marguerita
+
+            </h3>
+
+
+            <p class="preco">
+
+                R$ 33,79
+
+            </p>
+
+
+            <button
+                class="principal"
+                onclick="selecionarProduto(
+                    '2x Marguerita',
+                    33.79
+                )"
+            >
+
+                Escolher
+
+            </button>
+
+        </div>
+
+
+        <div class="produto">
+
+            <h3>
+
+                2. Marguerita + Calabresa
+
+            </h3>
+
+
+            <p class="preco">
+
+                R$ 35,49
+
+            </p>
+
+
+            <button
+                class="principal"
+                onclick="selecionarProduto(
+                    'Marguerita + Calabresa',
+                    35.49
+                )"
+            >
+
+                Escolher
+
+            </button>
+
+        </div>
+
+
+        <button
+            class="secundario"
+            onclick="voltarInicio()"
+        >
+
+            ← Voltar
+
+        </button>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- COMBOS -->
+    <!-- ========================= -->
+
+    <div id="combos" class="hidden">
+
+        <h2>
+
+            👨‍👩‍👧 Nossos combos
+
+        </h2>
+
+
+        <div class="produto">
+
+            <h3>
+
+                1. Combo Família
+
+            </h3>
+
+
+            <p>
+
+                2 pizzas + refrigerante
+
+            </p>
+
+
+            <p class="preco">
+
+                R$ 54,99
+
+            </p>
+
+
+            <button
+                class="principal"
+                onclick="selecionarProduto(
+                    'Combo Família',
+                    54.99
+                )"
+            >
+
+                Escolher
+
+            </button>
+
+        </div>
+
+
+        <div class="produto">
+
+            <h3>
+
+                2. Combo Casal
+
+            </h3>
+
+
+            <p>
+
+                2 pizzas
+
+            </p>
+
+
+            <p class="preco">
+
+                R$ 44,99
+
+            </p>
+
+
+            <button
+                class="principal"
+                onclick="selecionarProduto(
+                    'Combo Casal',
+                    44.99
+                )"
+            >
+
+                Escolher
+
+            </button>
+
+        </div>
+
+
+        <button
+            class="secundario"
+            onclick="voltarInicio()"
+        >
+
+            ← Voltar
+
+        </button>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- QUANTIDADE -->
+    <!-- ========================= -->
+
+    <div id="quantidade" class="hidden">
+
+        <h2>
+
+            🛒 Seu pedido
+
+        </h2>
+
+
+        <div class="ia">
+
+            Você escolheu:
+
+            <br>
+
+            <strong id="produtoNome"></strong>
+
+            <br>
+
+            Preço:
+
+            <strong id="produtoPreco"></strong>
+
+        </div>
+
+
+        <label>
+
+            Quantas unidades você deseja?
+
+        </label>
+
+
+        <input
+            type="number"
+            id="quantidadeInput"
+            min="1"
+            value="1"
+        >
+
+
+        <button
+            class="principal"
+            onclick="finalizarPedido()"
+        >
+
+            Confirmar pedido
+
+        </button>
+
+
+        <br><br>
+
+
+        <button
+            class="secundario"
+            onclick="voltarInicio()"
+        >
+
+            Cancelar
+
+        </button>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- PROCESSANDO -->
+    <!-- ========================= -->
+
+    <div id="processando" class="hidden">
+
+        <div class="processando">
+
+            <span class="spinner"></span>
+
+            Processando pedido...
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- RESULTADO -->
+    <!-- ========================= -->
+
+    <div id="resultado" class="hidden">
+
+        <div class="resultado">
+
+            <h2>
+
+                ✅ Pedido confirmado!
+
+            </h2>
+
+
+            <p id="mensagemPedido"></p>
+
+
+            <p class="total" id="totalPedido"></p>
+
+        </div>
+
+
+        <br>
+
+
+        <button
+            class="principal"
+            onclick="novoPedido()"
+        >
+
+            🍕 Fazer outro pedido
+
+        </button>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- SAIR -->
+    <!-- ========================= -->
+
+    <div id="saida" class="hidden">
+
+        <div class="final">
+
+            <div class="emoji">
+
+                👋
+
+            </div>
+
+
+            <h2>
+
+                Obrigado pela preferência!
+
+            </h2>
+
+
+            <p>
+
+                Volte sempre!
+
+            </p>
+
+        </div>
+
+
+        <br>
+
+
+        <button
+            class="principal"
+            onclick="novoPedido()"
+        >
+
+            Voltar
+
+        </button>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+    // =================================
+    // VARIÁVEIS
+    // =================================
+
+    let produtoSelecionado = "";
+
+    let precoSelecionado = 0;
+
+
+    // =================================
+    // ESCONDER TODAS AS TELAS
+    // =================================
+
+    function esconderTudo() {
+
+        document
+            .getElementById("inicio")
+            .classList.add("hidden");
+
+        document
+            .getElementById("cardapio")
+            .classList.add("hidden");
+
+        document
+            .getElementById("promocoes")
+            .classList.add("hidden");
+
+        document
+            .getElementById("combos")
+            .classList.add("hidden");
+
+        document
+            .getElementById("quantidade")
+            .classList.add("hidden");
+
+        document
+            .getElementById("processando")
+            .classList.add("hidden");
+
+        document
+            .getElementById("resultado")
+            .classList.add("hidden");
+
+        document
+            .getElementById("saida")
+            .classList.add("hidden");
+
+    }
+
+
+    // =================================
+    // CARDÁPIO
+    // =================================
+
+    function mostrarCardapio() {
+
+        esconderTudo();
+
+        document
+            .getElementById("cardapio")
+            .classList.remove("hidden");
+
+    }
+
+
+    // =================================
+    // PROMOÇÕES
+    // =================================
+
+    function mostrarPromocoes() {
+
+        esconderTudo();
+
+        document
+            .getElementById("promocoes")
+            .classList.remove("hidden");
+
+    }
+
+
+    // =================================
+    // COMBOS
+    // =================================
+
+    function mostrarCombos() {
+
+        esconderTudo();
+
+        document
+            .getElementById("combos")
+            .classList.remove("hidden");
+
+    }
+
+
+    // =================================
+    // SELECIONAR PRODUTO
+    // =================================
+
+    function selecionarProduto(
+        nome,
+        preco
+    ) {
+
+        produtoSelecionado = nome;
+
+        precoSelecionado = preco;
+
+
+        document
+            .getElementById("produtoNome")
+            .textContent = nome;
+
+
+        document
+            .getElementById("produtoPreco")
+            .textContent =
+            formatarPreco(preco);
+
+
+        document
+            .getElementById("quantidadeInput")
+            .value = 1;
+
+
+        esconderTudo();
+
+
+        document
+            .getElementById("quantidade")
+            .classList.remove("hidden");
+
+    }
+
+
+    // =================================
+    // FINALIZAR PEDIDO
+    // =================================
+
+    function finalizarPedido() {
+
+        const quantidade =
+            parseInt(
+                document
+                    .getElementById(
+                        "quantidadeInput"
+                    )
+                    .value
+            );
+
+
+        if (
+            isNaN(quantidade) ||
+            quantidade < 1
+        ) {
+
+            alert(
+                "Insira uma quantidade válida."
+            );
+
+            return;
+
+        }
+
+
+        esconderTudo();
+
+
+        document
+            .getElementById("processando")
+            .classList.remove("hidden");
+
+
+        // Equivalente ao time.sleep()
+        setTimeout(function () {
+
+
+            const total =
+                precoSelecionado *
+                quantidade;
+
+
+            let mensagem;
+
+
+            if (quantidade > 1) {
+
+                mensagem =
+                    `Certo, então serão ${quantidade} unidades de ${produtoSelecionado}.`;
+
+            } else {
+
+                mensagem =
+                    `Certo, então será 1 unidade de ${produtoSelecionado}.`;
+
+            }
+
+
+            document
+                .getElementById(
+                    "mensagemPedido"
+                )
+                .textContent = mensagem;
+
+
+            document
+                .getElementById(
+                    "totalPedido"
+                )
+                .textContent =
+                "Total: " +
+                formatarPreco(total);
+
+
+            esconderTudo();
+
+
+            document
+                .getElementById("resultado")
+                .classList.remove("hidden");
+
+
+        }, 2000);
+
+    }
+
+
+    // =================================
+    // FORMATAR PREÇO
+    // =================================
+
+    function formatarPreco(valor) {
+
+        return valor.toLocaleString(
+            "pt-BR",
+            {
+                style: "currency",
+                currency: "BRL"
+            }
+        );
+
+    }
+
+
+    // =================================
+    // VOLTAR AO INÍCIO
+    // =================================
+
+    function voltarInicio() {
+
+        esconderTudo();
+
+        document
+            .getElementById("inicio")
+            .classList.remove("hidden");
+
+    }
+
+
+    // =================================
+    // NOVO PEDIDO
+    // =================================
+
+    function novoPedido() {
+
+        produtoSelecionado = "";
+
+        precoSelecionado = 0;
+
+        document
+            .getElementById(
+                "quantidadeInput"
+            )
+            .value = 1;
+
+
+        voltarInicio();
+
+    }
+
+
+    // =================================
+    // SAIR
+    // =================================
+
+    function sair() {
+
+        esconderTudo();
+
+        document
+            .getElementById("saida")
+            .classList.remove("hidden");
+
+    }
+
+
+</script>
+
+
+</body>
+
+  </html>
